@@ -5,80 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dan Fritchman</title>
 <meta name="description" content="Dan (the cactus) and Dan (me).">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14100f">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:title" content="Dan Fritchman">
 <meta property="og:description" content="Dan (the cactus) and Dan (me).">
 <meta property="og:image" content="https://dan.fritch.mn/img/dan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@800&display=swap">
 <style>
+  /* GenAlpha house style: the die photograph, Inconsolata 800, white type
+     with the purple / teal pair from the wordmark. */
   :root {
-    --bg: #faf9f6;
-    --fg: #1c1b19;
-    --muted: #6f6c66;
-    --ring: rgba(0, 0, 0, .08);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121315;
-      --fg: #ecebe8;
-      --muted: #96938c;
-      --ring: rgba(255, 255, 255, .12);
-    }
+    --purple: #c792ea;
+    --teal: #5fd7bf;
+    --mono: 'Inconsolata', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --photo: min(36svh, 30vw);
+    --type: min(15svh, 7.4vw);
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100svh;
+    font-family: var(--mono);
+    color: #fff;
+    background: #14100f url('img/background.jpg') no-repeat center center fixed;
+    background-size: cover;
     -webkit-font-smoothing: antialiased;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: linear-gradient(100deg, rgba(14,8,12,.72) 0%, rgba(14,8,12,.5) 50%, rgba(14,8,12,.3) 100%);
   }
   main {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(2rem, 7vw, 5.5rem);
-    padding: clamp(1.5rem, 6vw, 4rem);
+    flex-direction: column;
+    gap: 7svh;
+    padding: 5svh 8%;
   }
   figure {
     margin: 0;
-    width: clamp(8rem, 34vw, 19rem);
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--type) * .55);
   }
   img {
+    flex: none;
     display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
+    width: var(--photo);
+    height: var(--photo);
     object-fit: cover;
     border-radius: 50%;
-    box-shadow: 0 0 0 1px var(--ring), 0 18px 40px -18px rgba(0, 0, 0, .35);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 24px 60px -20px rgba(0,0,0,.8);
   }
   figcaption {
-    margin-top: 1.4rem;
-    font-size: clamp(1rem, 2.4vw, 1.3rem);
-    font-weight: 500;
-    letter-spacing: -.01em;
+    font-size: var(--type);
+    font-weight: 800;
+    line-height: 1.02;
     white-space: nowrap;
+    text-shadow: 0 2px 30px rgba(14,8,12,.6);
   }
-  figcaption span { color: var(--muted); font-weight: 400; }
-  @media (max-width: 22rem) {
-    main { flex-direction: column; align-items: center; }
-    figure { width: min(64vw, 16rem); }
+  .cactus span { color: var(--teal); }
+  .me span { color: var(--purple); }
+
+  /* Portrait: the caption breaks onto two lines so the type can stay huge. */
+  @media (max-aspect-ratio: 1/1) {
+    :root { --photo: min(30svh, 34vw); --type: min(9svh, 8.6vw); }
+    main { padding: 5svh 5%; gap: 8svh; }
+    figcaption span { display: block; }
   }
 </style>
 </head>
 <body>
 <main>
-  <figure>
+  <figure class="cactus">
     <img src="img/cactus.jpg" width="500" height="500" alt="A round, spiny barrel cactus in a white pot">
     <figcaption>Dan <span>(the cactus)</span></figcaption>
   </figure>
-  <figure>
+  <figure class="me">
     <img src="img/dan.jpg" width="1000" height="1000" alt="Headshot of Dan Fritchman">
     <figcaption>Dan <span>(me)</span></figcaption>
   </figure>
