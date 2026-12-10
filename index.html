@@ -6,7 +6,7 @@
 <title>Dan Fritchman</title>
 <meta name="description" content="Dan (the cactus) and Dan (me).">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#14100f">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:title" content="Dan Fritchman">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@800&display=swap">
 <style>
-  /* GenAlpha house style: the die photograph, Inconsolata 800, white type
+  /* GenAlpha house style: black, Inconsolata 800, white type
      with the purple / teal pair from the wordmark. */
   :root {
     --purple: #c792ea;
@@ -31,16 +31,11 @@
     min-height: 100svh;
     font-family: var(--mono);
     color: #fff;
-    background: #14100f url('img/background.jpg') no-repeat center center fixed;
-    background-size: cover;
+    background: #000;
     -webkit-font-smoothing: antialiased;
     display: flex;
     flex-direction: column;
     justify-content: center;
-  }
-  body::before {
-    content: ""; position: fixed; inset: 0;
-    background: linear-gradient(100deg, rgba(14,8,12,.72) 0%, rgba(14,8,12,.5) 50%, rgba(14,8,12,.3) 100%);
   }
   main {
     position: relative;
@@ -62,14 +57,13 @@
     height: var(--photo);
     object-fit: cover;
     border-radius: 50%;
-    box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 24px 60px -20px rgba(0,0,0,.8);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.9);
   }
   figcaption {
     font-size: var(--type);
     font-weight: 800;
     line-height: 1.02;
     white-space: nowrap;
-    text-shadow: 0 2px 30px rgba(14,8,12,.6);
   }
   .cactus span { color: var(--teal); }
   .me span { color: var(--purple); }
